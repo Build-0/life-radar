@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>生活雷達</title>
 <meta name="theme-color" content="#10141C">
@@ -57,5 +57,15 @@ fetch('food/data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
   document.getElementById('foodCount').textContent=list.length?('未食 '+(list.length-done)+' · 食咗 '+done):'';
 }).catch(()=>{});
 </script>
+<!-- pull-to-refresh -->
+<style>#ptr{position:fixed;left:50%;top:0;z-index:9999;transform:translate(-50%,-60px);width:40px;height:40px;border-radius:50%;background:#fff;color:#3D5A8C;box-shadow:0 2px 10px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;font:700 20px/1 sans-serif;transition:transform .2s;pointer-events:none}#ptr.go{animation:ptrspin .7s linear infinite}@keyframes ptrspin{to{rotate:360deg}}</style>
+<div id="ptr" aria-hidden="true">↻</div>
+<script>(function(){var el=document.getElementById('ptr'),y0=null,dy=0,T=80;
+function fresh(u){var a=new URL(u,location.href);a.searchParams.set('t',Date.now());return a.href}
+addEventListener('touchstart',function(e){if(window.scrollY>0||e.target.closest('.dv')||e.touches.length>1){y0=null;return}y0=e.touches[0].clientY;dy=0;el.style.transition='none'},{passive:true});
+addEventListener('touchmove',function(e){if(y0===null)return;dy=e.touches[0].clientY-y0;if(dy<=0||window.scrollY>0){el.style.transform='translate(-50%,-60px)';return}var d=Math.min(dy*.5,T);el.style.transform='translate(-50%,'+(d-40)+'px)';el.style.rotate=(d*4)+'deg'},{passive:true});
+addEventListener('touchend',function(){if(y0===null)return;el.style.transition='';if(dy*.5>=T*.9){el.style.transform='translate(-50%,24px)';el.classList.add('go');location.replace(fresh(location.href))}else{el.style.transform='translate(-50%,-60px)'}y0=null});
+document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(e.defaultPrevented||!a||a.target||a.origin!==location.origin)return;var h=a.getAttribute('href');if(h.charAt(0)==='#')return;e.preventDefault();location.href=fresh(a.href)});
+})();</script>
 </body>
 </html>

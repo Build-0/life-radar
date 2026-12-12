@@ -1,0 +1,157 @@
+{
+ "date": "2026-12-13",
+ "sources": [
+  {
+   "name": "澳門物價情報站・超市物價一覽通",
+   "result": "冇呢兩件貨",
+   "url": "https://consumer.dsedt.gov.mo/commodity/price_station.aspx?lang=zh"
+  },
+  {
+   "name": "澳門物價情報站・優惠情報站（12月）",
+   "result": "利豐、南光、百佳、新花城、Tmart、泰豐都冇；新花城只有 Ariel 670g",
+   "url": "https://consumer.dsedt.gov.mo/commodity/price_station_type.aspx?lang=zh&type=t11"
+  },
+  {
+   "name": "國泰藥房",
+   "result": "Ariel 兩款有參考價；濕巾只有一頁名同條碼唔對、價錢 $1 嘅記錄，排除",
+   "url": "https://cathaypharmacy.com/zh-hans/products.php"
+  },
+  {
+   "name": "HKTVmall",
+   "result": "搜尋會轉去登入頁，今輪查唔到",
+   "failed": true
+  },
+  {
+   "name": "mbuybuy",
+   "result": "搵唔到相關線索",
+   "failed": true
+  },
+  {
+   "name": "來來當期促銷海報",
+   "result": "搵唔到今期海報",
+   "failed": true
+  },
+  {
+   "name": "Bmart 親子坊、BB屋、橙式生活、澳淘",
+   "result": "搵唔到公開商品頁",
+   "failed": true
+  },
+  {
+   "name": "香港屈臣氏",
+   "result": "濕巾有價（香港參考）；Ariel 1690g 頁已落架",
+   "url": "https://www.watsons.com.hk/en/virjoy-virjoy-luxury-pure-baby-wet-wipes-80s-x-3p/p/BP_128304"
+  },
+  {
+   "name": "香港百佳",
+   "result": "今輪未查到",
+   "failed": true
+  }
+ ],
+ "records": [
+  {
+   "round": "2026-12-13",
+   "product": "ariel-stain",
+   "merchant": "國泰藥房",
+   "branch": "全澳門市（價格以門店為準）",
+   "currency": "MOP",
+   "price": 62.0,
+   "qty": 1,
+   "stock": "未確認",
+   "shipping": "門市購買",
+   "promo": "冇",
+   "landed_total": null,
+   "per_unit": 62.0,
+   "per": "支",
+   "status": "reference",
+   "note": "網頁寫明價格僅供參考，實際售價以門店為準",
+   "url": "https://cathaypharmacy.com/zh-hans/product/20684-ARIEL-%E8%B6%85%E6%BF%83%E7%B8%AE%E6%8A%97%E8%8F%8C%E6%B4%97%E8%A1%A3%E6%B6%B21690g-%E9%A0%91%E5%9B%BA%E6%B1%A1%E6%BC%AC%E6%B4%97%E6%B7%A8-PG",
+   "checked": "2026-12-13",
+   "source_updated": null,
+   "promo_until": null
+  },
+  {
+   "round": "2026-12-13",
+   "product": "ariel-indoor",
+   "merchant": "國泰藥房",
+   "branch": "全澳門市（價格以門店為準）",
+   "currency": "MOP",
+   "price": 62.0,
+   "qty": 1,
+   "stock": "未確認",
+   "shipping": "門市購買",
+   "promo": "冇",
+   "landed_total": null,
+   "per_unit": 62.0,
+   "per": "支",
+   "status": "reference",
+   "note": "網頁寫明價格僅供參考，實際售價以門店為準",
+   "url": "https://cathaypharmacy.com/zh-hans/product/20685-ARIEL-%E8%B6%85%E6%BF%83%E7%B8%AE%E6%8A%97%E8%8F%8C%E6%B4%97%E8%A1%A3%E6%B6%B21690g-%E5%AE%A4%E5%85%A7%E6%99%BE%E8%A1%A3%E6%8A%97%E8%87%AD-PG",
+   "checked": "2026-12-13",
+   "source_updated": null,
+   "promo_until": null
+  },
+  {
+   "round": "2026-12-13",
+   "product": "virjoy-80x3",
+   "merchant": "國泰藥房",
+   "branch": "",
+   "currency": "MOP",
+   "price": 1.0,
+   "qty": 1,
+   "stock": "未確認",
+   "shipping": "門市購買",
+   "promo": "冇",
+   "landed_total": null,
+   "per_unit": null,
+   "per": "組",
+   "status": "excluded",
+   "note": "頁名寫「JUMBO 6包装迷你巾」，條碼 4897032612457 唔係 4897032617117，價錢似未更新，唔可靠",
+   "url": "https://cathaypharmacy.com/zh-hans/product/14607-%E5%94%AF%E6%BD%94%E9%9B%85JUMBO-6%E5%8C%85%E8%A3%9D%E8%BF%B7%E4%BD%A0%E5%B7%BE",
+   "checked": "2026-12-13",
+   "source_updated": null,
+   "promo_until": null
+  },
+  {
+   "round": "2026-12-13",
+   "product": "virjoy-80x3",
+   "merchant": "香港屈臣氏（網店）",
+   "branch": "",
+   "currency": "HKD",
+   "price": 60.0,
+   "qty": 1,
+   "stock": "網店可加入購物袋",
+   "shipping": "香港：滿 HK$399 免運",
+   "promo": "冇",
+   "landed_total": null,
+   "per_unit": 60.0,
+   "per": "組",
+   "status": "hk_ref",
+   "note": "香港參考",
+   "url": "https://www.watsons.com.hk/en/virjoy-virjoy-luxury-pure-baby-wet-wipes-80s-x-3p/p/BP_128304",
+   "checked": "2026-12-13",
+   "source_updated": null,
+   "promo_until": null
+  },
+  {
+   "round": "2026-12-13",
+   "product": "virjoy-80x3",
+   "merchant": "香港屈臣氏（網店）",
+   "branch": "",
+   "currency": "HKD",
+   "price": 90.0,
+   "qty": 2,
+   "stock": "網店可加入購物袋",
+   "shipping": "香港：滿 HK$399 免運",
+   "promo": "第2件半價（買2 HK$90）",
+   "landed_total": null,
+   "per_unit": 45.0,
+   "per": "組",
+   "status": "hk_ref",
+   "note": "香港參考",
+   "url": "https://www.watsons.com.hk/en/virjoy-virjoy-luxury-pure-baby-wet-wipes-80s-x-3p/p/BP_128304",
+   "checked": "2026-12-13",
+   "source_updated": null,
+   "promo_until": null
+  }
+ ]
+}

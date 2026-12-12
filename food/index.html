@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>想食 · 生活雷達</title>
+<meta name="theme-color" content="#F6F3EE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F6F3EE;color:#1F1D1A;font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC",sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:900px;margin:0 auto;padding:22px 14px 40px;display:flex;flex-direction:column;gap:14px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.back{font-size:13px;color:#5C564D}
+h1{margin:2px 0 0;font-size:44px;font-weight:900;color:#B3412E;line-height:1}
+.count{font-size:13px;color:#5C564D}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:14px;min-height:40px;padding:8px 14px;border-radius:999px;border:1.5px solid #CFC6B8;background:#fff;color:#1F1D1A;cursor:pointer}
+.chip[aria-pressed="true"]{background:#1F1D1A;border-color:#1F1D1A;color:#fff;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.pic{position:relative;aspect-ratio:9/10;background:#E8DFD3;display:flex;align-items:center;justify-content:center;color:#7A6E60;font-size:34px;font-weight:900}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;top:8px;left:8px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;color:#fff;background:#B3412E}
+.badge.done{background:#2F6B5E}
+.txt{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px}
+.dish{font-size:16px;font-weight:900}
+.where{font-size:12px;color:#5C564D}
+.empty{background:#fff;border-radius:18px;padding:28px 18px;text-align:center;color:#5C564D;font-size:15px;line-height:1.6}
+button:focus-visible,a:focus-visible{outline:3px solid #B3412E;outline-offset:2px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="top">
+<div><a class="back" href="../">← 生活雷達</a><h1>想食</h1></div>
+<div class="count" id="count"></div>
+</div>
+<div class="chips" id="status" role="group" aria-label="狀態"></div>
+<div class="chips" id="areas" role="group" aria-label="地區"></div>
+<div class="grid" id="grid"></div>
+</main>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let items=[],st='all',area='全部';
+function chips(el,opts,cur,set){el.innerHTML=opts.map(([v,l])=>`<button class="chip" aria-pressed="${v===cur}" data-v="${esc(v)}">${esc(l)}</button>`).join('');
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{set(b.dataset.v);render();});}
+function render(){
+  const done=items.filter(x=>x.status==='done').length;
+  document.getElementById('count').textContent=items.length?`未食 ${items.length-done} · 食咗 ${done}`:'';
+  chips(document.getElementById('status'),[['all','全部'],['want','未食'],['done','食咗']],st,v=>st=v);
+  const areas=['全部',...new Set(items.map(x=>x.area).filter(Boolean))];
+  chips(document.getElementById('areas'),areas.length>2?areas.map(a=>[a,a]):[],area,v=>area=v);
+  const list=items.filter(x=>(st==='all'||x.status===st)&&(area==='全部'||x.area===area));
+  const g=document.getElementById('grid');
+  if(!items.length){g.outerHTML='<div class="empty" id="grid">未有餐廳。<br>send 餐廳名、菜式同相俾 Claude 就加入嚟。</div>';return;}
+  g.innerHTML=list.map(x=>{
+    const img=x.photo?`<img src="${/^https:\/\//.test(x.photo)?esc(x.photo):'img/'+esc(x.photo)}" alt="${esc(x.dish)}" loading="lazy">`:'';
+    const inner=`<div class="pic">${esc((x.dish||'?').slice(0,1))}${img}<span class="badge ${x.status==='done'?'done':''}">${x.status==='done'?'食咗':'未食'}</span></div>
+<div class="txt"><div class="dish">${esc(x.dish)}</div><div class="where">${esc(x.restaurant)}${x.area?' · '+esc(x.area):''}</div></div>`;
+    return x.map&&/^https:\/\//.test(x.map)?`<a class="card" href="${esc(x.map)}" target="_blank" rel="noopener">${inner}</a>`:`<div class="card">${inner}</div>`;
+  }).join('')||'<div class="empty" style="grid-column:1/-1">呢個篩選冇嘢。</div>';
+}
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{items=d.items||[];render();}).catch(()=>{items=[];render();});
+</script>
+</body>
+</html>

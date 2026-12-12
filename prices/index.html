@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- lr:head -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="lr-version" content="2026-12-13T07:52:06+08:00">
+<meta name="lr-version" content="2026-12-13T07:55:47+08:00">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icons/icon-180.png">
 <link rel="icon" type="image/png" href="../icons/icon-192.png">
@@ -12,6 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="生活雷達">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <!-- /lr:head -->
+
 
 
 
@@ -88,11 +89,11 @@ fetch('db.json',{cache:'no-store'}).then(function(r){return r.json()}).then(func
       +'<div class="big">'+head+'</div>'
       +'<div class="how">'+how+'</div>'
       +'<div class="hint">'+[note,multi,cmp].filter(Boolean).map(esc).join(' · ')+'</div>'
-      +(hk?'<div><span class="pill">香港參考 HK$'+hk.per_unit.toFixed(0)+'/'+hk.per+(hk.qty>1?' · 買'+hk.qty:'')+'</span></div>':'')
+      +(hk?'<div><span class="pill">香港參考 HK$'+hk.per_unit.toFixed(0)+'/'+hk.per+(hk.qty>1?' · 要買'+hk.qty+hk.per:'')+'</span></div>':'')
       +'</summary><div class="recs">';
     all.forEach(function(r){
       html+='<div class="rec"><b>'+esc(r.merchant)+'</b><span class="st '+r.status+'">'+STL[r.status]+'</span><br>'
-        +cur(r.currency)+r.price+(r.buy?' · '+esc(r.buy):' × '+r.qty)+(r.landed_total!=null?' · 到手 '+cur(r.currency)+r.landed_total:'')+(r.per_unit!=null?' → 每'+r.per+' '+cur(r.currency)+r.per_unit:'')
+        +esc(r.buy||('買'+r.qty+r.per))+' '+cur(r.currency)+(r.landed_total!=null?r.landed_total+'（連運費）':r.price)+(r.per_unit!=null&&r.qty>1?' → 每'+r.per+' '+cur(r.currency)+r.per_unit:'')
         +'<br>庫存：'+esc(r.stock)+' · 運費：'+esc(r.shipping)+' · 優惠：'+esc(r.promo)+(r.promo_until?'（至 '+esc(r.promo_until)+'）':'')
         +(r.note?'<br>'+esc(r.note):'')
         +'<br>查閱 '+esc(r.checked)+(r.source_updated?' · 來源更新 '+esc(r.source_updated):'')

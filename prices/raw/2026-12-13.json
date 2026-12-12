@@ -13,7 +13,7 @@
   },
   {
    "name": "HKTVmall（直送澳門）",
-   "result": "濕巾 HK$36/組（買3孖裝免運）；Ariel 頑固 HK$89.8/支（買3支免運）；室內款缺貨。冇登入",
+   "result": "濕巾每組 HK$36（一次買6組免運費）；Ariel 頑固每支 HK$89.8（一次買3支免運費）；室內款缺貨。冇登入",
    "url": "https://www.hktvmall.com/hktv/zh/p/H0888001_S_10161716A"
   },
   {
@@ -95,7 +95,7 @@
    "checked": "2026-12-13",
    "source_updated": null,
    "promo_until": null,
-   "buy": null
+   "buy": "買1支"
   },
   {
    "round": "2026-12-13",
@@ -117,7 +117,7 @@
    "checked": "2026-12-13",
    "source_updated": null,
    "promo_until": null,
-   "buy": null
+   "buy": "買1支"
   },
   {
    "round": "2026-12-13",
@@ -139,7 +139,7 @@
    "checked": "2026-12-13",
    "source_updated": null,
    "promo_until": null,
-   "buy": null
+   "buy": "買1組"
   },
   {
    "round": "2026-12-13",
@@ -161,7 +161,7 @@
    "checked": "2026-12-13",
    "source_updated": null,
    "promo_until": null,
-   "buy": null
+   "buy": "買1組"
   },
   {
    "round": "2026-12-13",
@@ -183,7 +183,7 @@
    "checked": "2026-12-13",
    "source_updated": null,
    "promo_until": null,
-   "buy": null
+   "buy": "買2組"
   },
   {
    "round": "2026-12-13",
@@ -191,17 +191,17 @@
    "qty": 6,
    "stock": "網頁顯示有貨",
    "shipping": "滿HK$200免運：HK$0",
-   "promo": "限時優惠 孖裝 HK$72（原價HK$168）× 3",
+   "promo": "網店2組一份 HK$72（原價HK$168），買3份",
    "landed_total": 216.0,
    "per_unit": 36.0,
    "per": "組",
    "status": "verified",
-   "note": "HKTVmall 直送澳門：運費按官方運費表（0–15kg HK$50，滿HK$200免運），網頁顯示有貨；結帳要登入，未試落單。3–7日送到。孖裝按兩組計",
+   "note": "網店將2組（6包）當一份賣。HKTVmall 直送澳門：運費按官方運費表（0–15kg HK$50，滿HK$200免運），網頁顯示有貨；結帳要登入，未試落單。3–7日送到",
    "url": "https://www.hktvmall.com/hktv/zh/p/H0888001_S_10161716A",
    "checked": "2026-12-13",
    "source_updated": null,
    "promo_until": null,
-   "buy": "買3孖裝 · 免運",
+   "buy": "一次買6組",
    "product": "virjoy-80x3",
    "merchant": "HKTVmall（唯潔雅官方旗艦店）",
    "currency": "HKD",
@@ -213,17 +213,17 @@
    "qty": 2,
    "stock": "網頁顯示有貨",
    "shipping": "HK$50",
-   "promo": "限時優惠 孖裝 HK$72（原價HK$168）",
+   "promo": "網店2組一份 HK$72（原價HK$168）",
    "landed_total": 122.0,
    "per_unit": 61.0,
    "per": "組",
    "status": "verified",
-   "note": "HKTVmall 直送澳門：運費按官方運費表（0–15kg HK$50，滿HK$200免運），網頁顯示有貨；結帳要登入，未試落單。3–7日送到。孖裝按兩組計",
+   "note": "網店將2組（6包）當一份賣。HKTVmall 直送澳門：運費按官方運費表（0–15kg HK$50，滿HK$200免運），網頁顯示有貨；結帳要登入，未試落單。3–7日送到",
    "url": "https://www.hktvmall.com/hktv/zh/p/H0888001_S_10161716A",
    "checked": "2026-12-13",
    "source_updated": null,
    "promo_until": null,
-   "buy": "買1孖裝",
+   "buy": "買2組",
    "product": "virjoy-80x3",
    "merchant": "HKTVmall（唯潔雅官方旗艦店）",
    "currency": "HKD",
@@ -267,7 +267,7 @@
    "checked": "2026-12-13",
    "source_updated": null,
    "promo_until": "2026-12-24",
-   "buy": null,
+   "buy": "買1組",
    "product": "virjoy-80x3",
    "merchant": "香港惠康",
    "currency": "HKD",
@@ -279,7 +279,7 @@
    "qty": 3,
    "stock": "網頁顯示有貨",
    "shipping": "滿HK$200免運：HK$0",
-   "promo": "HKTV跟貼價 HK$89.8 × 3",
+   "promo": "每支 HK$89.8",
    "landed_total": 269.4,
    "per_unit": 89.8,
    "per": "支",
@@ -289,7 +289,7 @@
    "checked": "2026-12-13",
    "source_updated": null,
    "promo_until": null,
-   "buy": "買3支 · 免運",
+   "buy": "一次買3支",
    "product": "ariel-stain",
    "merchant": "HKTVmall（P&G 官方店，HKTVmall 出貨）",
    "currency": "HKD",
@@ -333,7 +333,7 @@
    "checked": "2026-12-13",
    "source_updated": null,
    "promo_until": null,
-   "buy": null,
+   "buy": "買1支",
    "product": "ariel-stain",
    "merchant": "香港百佳",
    "currency": "HKD",
@@ -355,7 +355,7 @@
    "checked": "2026-12-13",
    "source_updated": null,
    "promo_until": null,
-   "buy": "買增量裝（2支+800g）",
+   "buy": "買1套（2支1690g + 1支800g）",
    "product": "ariel-indoor",
    "merchant": "國泰藥房",
    "currency": "MOP",
@@ -377,7 +377,7 @@
    "checked": "2026-12-13",
    "source_updated": null,
    "promo_until": null,
-   "buy": null,
+   "buy": "買1支",
    "product": "ariel-indoor",
    "merchant": "HKTVmall（Tokyo Yen）",
    "currency": "HKD",
@@ -399,7 +399,7 @@
    "checked": "2026-12-13",
    "source_updated": null,
    "promo_until": null,
-   "buy": null,
+   "buy": "買1支",
    "product": "ariel-indoor",
    "merchant": "香港百佳",
    "currency": "HKD",

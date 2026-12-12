@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- lr:head -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="lr-version" content="2026-12-13T07:38:38+08:00">
+<meta name="lr-version" content="2026-12-13T07:52:06+08:00">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icons/icon-180.png">
 <link rel="icon" type="image/png" href="../icons/icon-192.png">
@@ -12,6 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="生活雷達">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <!-- /lr:head -->
+
 
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -74,8 +75,8 @@ fetch('db.json',{cache:'no-store'}).then(function(r){return r.json()}).then(func
     var best=function(st){var c=now.filter(function(r){return r.status===st&&r.per_unit!=null});c.sort(function(a,b){return a.per_unit-b.per_unit});return c[0]};
     var v=best('verified'), ref=best('reference'), hk=best('hk_ref');
     var head, how, note='';
-    if(v){head=cur(v.currency)+v.per_unit.toFixed(1)+'<small> /'+v.per+'</small>';how=esc(v.merchant)+' · 到手價';}
-    else if(ref){head=cur(ref.currency)+ref.per_unit.toFixed(0)+'<small> 參考價</small>';how=esc(ref.merchant)+' · '+esc(ref.shipping);note='未有核實到手價';}
+    if(v){head=cur(v.currency)+v.per_unit.toFixed(1)+'<small> /'+v.per+'</small>';how=esc(v.merchant)+' · '+esc(v.buy||'到手價');}
+    else if(ref){head=cur(ref.currency)+ref.per_unit.toFixed(1)+'<small> /'+ref.per+' 參考價</small>';how=esc(ref.merchant)+' · '+esc(ref.buy||ref.shipping);note='未有核實到手價';}
     else {head='未有報價';how='澳門未搵到可靠報價';}
     var cmp='上次：首輪，冇比較';
     if(prev){var pv=all.filter(function(r){return r.round===prev&&r.status===(v?'verified':'reference')});pv.sort(function(a,b){return a.per_unit-b.per_unit});
@@ -91,7 +92,7 @@ fetch('db.json',{cache:'no-store'}).then(function(r){return r.json()}).then(func
       +'</summary><div class="recs">';
     all.forEach(function(r){
       html+='<div class="rec"><b>'+esc(r.merchant)+'</b><span class="st '+r.status+'">'+STL[r.status]+'</span><br>'
-        +cur(r.currency)+r.price+' × '+r.qty+(r.per_unit!=null?' → 每'+r.per+' '+cur(r.currency)+r.per_unit:'')
+        +cur(r.currency)+r.price+(r.buy?' · '+esc(r.buy):' × '+r.qty)+(r.landed_total!=null?' · 到手 '+cur(r.currency)+r.landed_total:'')+(r.per_unit!=null?' → 每'+r.per+' '+cur(r.currency)+r.per_unit:'')
         +'<br>庫存：'+esc(r.stock)+' · 運費：'+esc(r.shipping)+' · 優惠：'+esc(r.promo)+(r.promo_until?'（至 '+esc(r.promo_until)+'）':'')
         +(r.note?'<br>'+esc(r.note):'')
         +'<br>查閱 '+esc(r.checked)+(r.source_updated?' · 來源更新 '+esc(r.source_updated):'')

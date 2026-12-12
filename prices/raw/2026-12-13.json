@@ -12,29 +12,51 @@
    "url": "https://consumer.dsedt.gov.mo/commodity/price_station_type.aspx?lang=zh&type=t11"
   },
   {
-   "name": "國泰藥房",
-   "result": "Ariel 兩款有參考價；濕巾只有一頁名同條碼唔對、價錢 $1 嘅記錄，排除",
-   "url": "https://cathaypharmacy.com/zh-hans/products.php"
-  },
-  {
-   "name": "HKTVmall",
-   "result": "搜尋會轉去登入頁，今輪查唔到",
-   "failed": true
+   "name": "HKTVmall（直送澳門）",
+   "result": "濕巾 HK$36/組（買3孖裝免運）；Ariel 頑固 HK$89.8/支（買3支免運）；室內款缺貨。冇登入",
+   "url": "https://www.hktvmall.com/hktv/zh/p/H0888001_S_10161716A"
   },
   {
    "name": "mbuybuy",
-   "result": "搵唔到相關線索",
+   "result": "條碼搵唔到；帶到國泰 Ariel 室內增量裝 MOP117，已返原頁核對",
+   "url": "https://cathaypharmacy.com/product/22253-ARIEL-%E8%B6%85%E6%BF%83%E7%B8%AE%E6%8A%97%E8%8F%8C%E6%B4%97%E8%A1%A3%E6%B6%B2800G-1690G-2-%E5%AE%A4%E5%85%A7%E6%99%BE%E8%A1%A3%E6%8A%97%E8%87%AD-PG"
+  },
+  {
+   "name": "國泰藥房",
+   "result": "Ariel 兩款單支 MOP62、室內增量裝 MOP117 都係參考價；冇網購送貨；濕巾記錄唔對，排除",
+   "url": "https://cathaypharmacy.com/zh-hans/products.php"
+  },
+  {
+   "name": "來來（12月1–15日海報）",
+   "result": "睇咗 DM1、2、6、7、8，冇呢兩件貨",
+   "url": "https://www.royalsupermarket.com.mo/DM_leaflet.asp"
+  },
+  {
+   "name": "Bmart 親子坊",
+   "result": "品牌列表冇唯潔雅/Ariel，搜尋冇結果",
    "failed": true
   },
   {
-   "name": "來來當期促銷海報",
-   "result": "搵唔到今期海報",
-   "failed": true
+   "name": "BB屋",
+   "result": "網店搜「唯潔雅」「Virjoy」冇結果",
+   "failed": true,
+   "url": "https://babyinthehouse.com.mo/home"
   },
   {
-   "name": "Bmart 親子坊、BB屋、橙式生活、澳淘",
+   "name": "橙式生活",
+   "result": "網店搜 Ariel、碧浪、濕巾都冇結果",
+   "failed": true,
+   "url": "https://www.ostyle-shop.com/"
+  },
+  {
+   "name": "澳淘",
    "result": "搵唔到公開商品頁",
    "failed": true
+  },
+  {
+   "name": "HKTVmall 運費表",
+   "result": "直送澳門 HK$50，滿HK$200免運（2026-04-08 更新）",
+   "url": "https://hktv.zendesk.com/hc/zh-tw/articles/5267856608670"
   },
   {
    "name": "香港屈臣氏",
@@ -43,8 +65,13 @@
   },
   {
    "name": "香港百佳",
-   "result": "今輪未查到",
-   "failed": true
+   "result": "Ariel 室內 HK$89.9 有貨；頑固缺貨",
+   "url": "https://www.pns.hk/zh-hk/%E8%B6%85%E6%BF%83%E7%B8%AE%E6%8A%97%E8%8F%8C%E6%B4%97%E8%A1%A3%E6%B6%B2%E5%AE%A4%E5%85%A7%E6%8A%97%E8%87%AD1690%E5%85%8B/p/BP_393157"
+  },
+  {
+   "name": "香港惠康",
+   "result": "濕巾 HK$42，優惠至12月24日",
+   "url": "https://www.wellcome.com.hk/zh-hant/wellcome/p/%E5%94%AF%E6%BD%94%E9%9B%85%E6%A5%B5%E8%87%B4%E7%B6%BF%E6%9F%94%E7%B4%94%E6%B0%B4%E4%BD%8E%E6%95%8F%E5%AC%B0%E5%85%92%E6%BF%95%E5%B7%BE%2080s%20X%203%20PCS/i/101357642.html"
   }
  ],
  "records": [
@@ -67,7 +94,8 @@
    "url": "https://cathaypharmacy.com/zh-hans/product/20684-ARIEL-%E8%B6%85%E6%BF%83%E7%B8%AE%E6%8A%97%E8%8F%8C%E6%B4%97%E8%A1%A3%E6%B6%B21690g-%E9%A0%91%E5%9B%BA%E6%B1%A1%E6%BC%AC%E6%B4%97%E6%B7%A8-PG",
    "checked": "2026-12-13",
    "source_updated": null,
-   "promo_until": null
+   "promo_until": null,
+   "buy": null
   },
   {
    "round": "2026-12-13",
@@ -88,7 +116,8 @@
    "url": "https://cathaypharmacy.com/zh-hans/product/20685-ARIEL-%E8%B6%85%E6%BF%83%E7%B8%AE%E6%8A%97%E8%8F%8C%E6%B4%97%E8%A1%A3%E6%B6%B21690g-%E5%AE%A4%E5%85%A7%E6%99%BE%E8%A1%A3%E6%8A%97%E8%87%AD-PG",
    "checked": "2026-12-13",
    "source_updated": null,
-   "promo_until": null
+   "promo_until": null,
+   "buy": null
   },
   {
    "round": "2026-12-13",
@@ -109,7 +138,8 @@
    "url": "https://cathaypharmacy.com/zh-hans/product/14607-%E5%94%AF%E6%BD%94%E9%9B%85JUMBO-6%E5%8C%85%E8%A3%9D%E8%BF%B7%E4%BD%A0%E5%B7%BE",
    "checked": "2026-12-13",
    "source_updated": null,
-   "promo_until": null
+   "promo_until": null,
+   "buy": null
   },
   {
    "round": "2026-12-13",
@@ -130,7 +160,8 @@
    "url": "https://www.watsons.com.hk/en/virjoy-virjoy-luxury-pure-baby-wet-wipes-80s-x-3p/p/BP_128304",
    "checked": "2026-12-13",
    "source_updated": null,
-   "promo_until": null
+   "promo_until": null,
+   "buy": null
   },
   {
    "round": "2026-12-13",
@@ -151,7 +182,228 @@
    "url": "https://www.watsons.com.hk/en/virjoy-virjoy-luxury-pure-baby-wet-wipes-80s-x-3p/p/BP_128304",
    "checked": "2026-12-13",
    "source_updated": null,
-   "promo_until": null
+   "promo_until": null,
+   "buy": null
+  },
+  {
+   "round": "2026-12-13",
+   "branch": "直送澳門",
+   "qty": 6,
+   "stock": "網頁顯示有貨",
+   "shipping": "滿HK$200免運：HK$0",
+   "promo": "限時優惠 孖裝 HK$72（原價HK$168）× 3",
+   "landed_total": 216.0,
+   "per_unit": 36.0,
+   "per": "組",
+   "status": "verified",
+   "note": "HKTVmall 直送澳門：運費按官方運費表（0–15kg HK$50，滿HK$200免運），網頁顯示有貨；結帳要登入，未試落單。3–7日送到。孖裝按兩組計",
+   "url": "https://www.hktvmall.com/hktv/zh/p/H0888001_S_10161716A",
+   "checked": "2026-12-13",
+   "source_updated": null,
+   "promo_until": null,
+   "buy": "買3孖裝 · 免運",
+   "product": "virjoy-80x3",
+   "merchant": "HKTVmall（唯潔雅官方旗艦店）",
+   "currency": "HKD",
+   "price": 216.0
+  },
+  {
+   "round": "2026-12-13",
+   "branch": "直送澳門",
+   "qty": 2,
+   "stock": "網頁顯示有貨",
+   "shipping": "HK$50",
+   "promo": "限時優惠 孖裝 HK$72（原價HK$168）",
+   "landed_total": 122.0,
+   "per_unit": 61.0,
+   "per": "組",
+   "status": "verified",
+   "note": "HKTVmall 直送澳門：運費按官方運費表（0–15kg HK$50，滿HK$200免運），網頁顯示有貨；結帳要登入，未試落單。3–7日送到。孖裝按兩組計",
+   "url": "https://www.hktvmall.com/hktv/zh/p/H0888001_S_10161716A",
+   "checked": "2026-12-13",
+   "source_updated": null,
+   "promo_until": null,
+   "buy": "買1孖裝",
+   "product": "virjoy-80x3",
+   "merchant": "HKTVmall（唯潔雅官方旗艦店）",
+   "currency": "HKD",
+   "price": 72.0
+  },
+  {
+   "round": "2026-12-13",
+   "branch": "直送澳門",
+   "qty": 1,
+   "stock": "網頁顯示有貨",
+   "shipping": "HK$50",
+   "promo": "限時優惠 HK$36（原價HK$90），冇寫幾時完",
+   "landed_total": 86.0,
+   "per_unit": 86.0,
+   "per": "組",
+   "status": "verified",
+   "note": "HKTVmall 直送澳門：運費按官方運費表（0–15kg HK$50，滿HK$200免運），網頁顯示有貨；結帳要登入，未試落單。3–7日送到",
+   "url": "https://www.hktvmall.com/hktv/zh/p/H0888001_S_10161716",
+   "checked": "2026-12-13",
+   "source_updated": null,
+   "promo_until": null,
+   "buy": "買1組",
+   "product": "virjoy-80x3",
+   "merchant": "HKTVmall（唯潔雅官方旗艦店）",
+   "currency": "HKD",
+   "price": 36.0
+  },
+  {
+   "round": "2026-12-13",
+   "branch": null,
+   "qty": 1,
+   "stock": "網頁有售",
+   "shipping": "香港",
+   "promo": "優惠價（原價HK$60）",
+   "landed_total": null,
+   "per_unit": 42.0,
+   "per": "組",
+   "status": "hk_ref",
+   "note": "香港參考",
+   "url": "https://www.wellcome.com.hk/zh-hant/wellcome/p/%E5%94%AF%E6%BD%94%E9%9B%85%E6%A5%B5%E8%87%B4%E7%B6%BF%E6%9F%94%E7%B4%94%E6%B0%B4%E4%BD%8E%E6%95%8F%E5%AC%B0%E5%85%92%E6%BF%95%E5%B7%BE%2080s%20X%203%20PCS/i/101357642.html",
+   "checked": "2026-12-13",
+   "source_updated": null,
+   "promo_until": "2026-12-24",
+   "buy": null,
+   "product": "virjoy-80x3",
+   "merchant": "香港惠康",
+   "currency": "HKD",
+   "price": 42.0
+  },
+  {
+   "round": "2026-12-13",
+   "branch": "直送澳門",
+   "qty": 3,
+   "stock": "網頁顯示有貨",
+   "shipping": "滿HK$200免運：HK$0",
+   "promo": "HKTV跟貼價 HK$89.8 × 3",
+   "landed_total": 269.4,
+   "per_unit": 89.8,
+   "per": "支",
+   "status": "verified",
+   "note": "HKTVmall 直送澳門：運費按官方運費表（0–15kg HK$50，滿HK$200免運），網頁顯示有貨；結帳要登入，未試落單。3–7日送到。同濕巾一齊買過HK$200都免運",
+   "url": "https://www.hktvmall.com/hktv/zh/p/H0888001_S_10140926",
+   "checked": "2026-12-13",
+   "source_updated": null,
+   "promo_until": null,
+   "buy": "買3支 · 免運",
+   "product": "ariel-stain",
+   "merchant": "HKTVmall（P&G 官方店，HKTVmall 出貨）",
+   "currency": "HKD",
+   "price": 269.4
+  },
+  {
+   "round": "2026-12-13",
+   "branch": "直送澳門",
+   "qty": 1,
+   "stock": "網頁顯示有貨",
+   "shipping": "HK$50",
+   "promo": "HKTV跟貼價 HK$89.8",
+   "landed_total": 139.8,
+   "per_unit": 139.8,
+   "per": "支",
+   "status": "verified",
+   "note": "HKTVmall 直送澳門：運費按官方運費表（0–15kg HK$50，滿HK$200免運），網頁顯示有貨；結帳要登入，未試落單。3–7日送到",
+   "url": "https://www.hktvmall.com/hktv/zh/p/H0888001_S_10140926",
+   "checked": "2026-12-13",
+   "source_updated": null,
+   "promo_until": null,
+   "buy": "買1支",
+   "product": "ariel-stain",
+   "merchant": "HKTVmall（P&G 官方店，HKTVmall 出貨）",
+   "currency": "HKD",
+   "price": 89.8
+  },
+  {
+   "round": "2026-12-13",
+   "branch": null,
+   "qty": 1,
+   "stock": "暫無存貨",
+   "shipping": "香港",
+   "promo": "冇",
+   "landed_total": null,
+   "per_unit": 89.9,
+   "per": "支",
+   "status": "excluded",
+   "note": "香港參考，缺貨",
+   "url": "https://www.pns.hk/zh-hk/%E8%B6%85%E6%BF%83%E7%B8%AE%E6%8A%97%E8%8F%8C%E6%B4%97%E8%A1%A3%E6%B6%B2%E9%A0%91%E5%9B%BA%E6%B1%A1%E6%BC%AC1690%E5%85%8B/p/BP_393155",
+   "checked": "2026-12-13",
+   "source_updated": null,
+   "promo_until": null,
+   "buy": null,
+   "product": "ariel-stain",
+   "merchant": "香港百佳",
+   "currency": "HKD",
+   "price": 89.9
+  },
+  {
+   "round": "2026-12-13",
+   "branch": "全澳門市（價格以門店為準）",
+   "qty": 2,
+   "stock": "未確認",
+   "shipping": "門市購買",
+   "promo": "增量裝 800g+1690g×2",
+   "landed_total": null,
+   "per_unit": 58.5,
+   "per": "支",
+   "status": "reference",
+   "note": "兩支1690g再加一支800g（條碼4987176385925）；每支價冇計800g。網頁寫明價格僅供參考，以門店為準。mbuybuy 線索帶到呢頁",
+   "url": "https://cathaypharmacy.com/product/22253-ARIEL-%E8%B6%85%E6%BF%83%E7%B8%AE%E6%8A%97%E8%8F%8C%E6%B4%97%E8%A1%A3%E6%B6%B2800G-1690G-2-%E5%AE%A4%E5%85%A7%E6%99%BE%E8%A1%A3%E6%8A%97%E8%87%AD-PG",
+   "checked": "2026-12-13",
+   "source_updated": null,
+   "promo_until": null,
+   "buy": "買增量裝（2支+800g）",
+   "product": "ariel-indoor",
+   "merchant": "國泰藥房",
+   "currency": "MOP",
+   "price": 117.0
+  },
+  {
+   "round": "2026-12-13",
+   "branch": "直送澳門",
+   "qty": 1,
+   "stock": "暫時缺貨",
+   "shipping": "HK$50",
+   "promo": "原價HK$168",
+   "landed_total": null,
+   "per_unit": 138.0,
+   "per": "支",
+   "status": "excluded",
+   "note": "缺貨",
+   "url": "https://www.hktvmall.com/hktv/zh/p/G5002003_S_9000004067",
+   "checked": "2026-12-13",
+   "source_updated": null,
+   "promo_until": null,
+   "buy": null,
+   "product": "ariel-indoor",
+   "merchant": "HKTVmall（Tokyo Yen）",
+   "currency": "HKD",
+   "price": 138.0
+  },
+  {
+   "round": "2026-12-13",
+   "branch": null,
+   "qty": 1,
+   "stock": "有貨",
+   "shipping": "香港",
+   "promo": "送Tempo掛牆式廚紙、送洗衣液",
+   "landed_total": null,
+   "per_unit": 89.9,
+   "per": "支",
+   "status": "hk_ref",
+   "note": "香港參考",
+   "url": "https://www.pns.hk/zh-hk/%E8%B6%85%E6%BF%83%E7%B8%AE%E6%8A%97%E8%8F%8C%E6%B4%97%E8%A1%A3%E6%B6%B2%E5%AE%A4%E5%85%A7%E6%8A%97%E8%87%AD1690%E5%85%8B/p/BP_393157",
+   "checked": "2026-12-13",
+   "source_updated": null,
+   "promo_until": null,
+   "buy": null,
+   "product": "ariel-indoor",
+   "merchant": "香港百佳",
+   "currency": "HKD",
+   "price": 89.9
   }
  ]
 }

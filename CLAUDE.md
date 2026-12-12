@@ -14,3 +14,8 @@
 - 唔好放屋企人私隱、工作資料、酒店資料。
 - 唔好連去 Benny 其他私人 App。
 - 新追蹤 = 開新資料夾 + 首頁加一格。設計：海報卡、少字、手機優先。
+
+## App shell and versions
+- After any change, run `python3 tools/shell.py` before committing. It re-injects the shared head tags (home-screen app, no-cache) and the shell (pull-to-refresh, updated stamp, new-version banner) into every page, and writes `version.json` with the current Asia/Shanghai time.
+- Pages compare their `lr-version` meta with `version.json`; if the file is newer, a banner offers a refresh. So every published update must run the script, or users won't be told.
+- Home-screen icon: `icons/icon.svg` → PNGs (180/192/512). Manifest: `manifest.webmanifest`.

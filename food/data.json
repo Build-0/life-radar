@@ -1,4 +1,13 @@
 {
   "_說明": "每項一個菜式。status: want=未食, done=食咗。photo: 相放 food/img/ 再寫檔名，或者留空。area 例如 澳門半島/氹仔/路環/珠海/香港。",
-  "items": []
+  "items": [
+    {
+      "dish": "羊腩飯",
+      "restaurant": "榮暉咖啡美食",
+      "area": "澳門半島",
+      "photo": "yangnam-fan.svg",
+      "status": "want",
+      "map": "https://www.google.com/maps/search/?api=1&query=%E6%A6%AE%E6%9A%89%E5%92%96%E5%95%A1%E7%BE%8E%E9%A3%9F%20%E6%BE%B3%E9%96%80"
+    }
+  ]
 }

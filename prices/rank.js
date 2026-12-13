@@ -23,13 +23,13 @@ function build(db){
   });
   return {list:out,last:last,fx:fx,rounds:rounds.length};
 }
-function img(it,cls){return it.p.img?'<img class="'+(cls||'pic')+'" src="../img/'+esc(it.p.img)+'" alt="'+esc(it.n.short)+'" loading="lazy">':''}
+function img(it,cls,base){return it.p.img?'<img class="'+(cls||'pic')+'" src="'+(base||'../img/')+esc(it.p.img)+'" alt="'+esc(it.n.short)+'" loading="lazy">':''}
 function pct(a,b){var p=(b.norm-a.norm)/a.norm*100;if(Math.abs(b.norm-a.norm)<0.005)return 0;return p<1?p.toFixed(1):Math.round(p)}
 function money(x){return 'MOP$'+x.toFixed(x<100?1:0)}
 function rest(item,from){var s='';item.rank.slice(from).forEach(function(x,i){s+='<div class="r"><b>'+(from+i+1)+'. '+esc(x.shop)+'</b> '+money(x.norm)+'/'+item.n.unit+' <span class="k">'+x.kind+'</span><br><span class="m">'+esc(x.buy)+' · '+x.pack+'</span></div>'});
   if(item.hk.length){s+='<div class="h">香港參考（唔送澳門或者唔同版本）</div>';item.hk.forEach(function(x){s+='<div class="r"><b>'+esc(x.full)+'</b> '+money(x.norm)+'/'+item.n.unit+'<br><span class="m">'+esc(x.buy)+' · '+x.pack+'</span></div>'})}
   if(item.p.img_src)s+='<div class="h">商品圖：'+esc(item.p.img_src)+'（只作認貨用）</div>';
   return s}
-function load(cb){fetch('../db.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(db){cb(build(db))}).catch(function(){var m=document.getElementById('meta');if(m)m.textContent='載入唔到資料，請重新整理'})}
-return {img:img,esc:esc,md:md,pct:pct,money:money,rest:rest,load:load};
+function load(cb,path){fetch(path||'../db.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(db){cb(build(db),db)}).catch(function(){var m=document.getElementById('meta');if(m)m.textContent='載入唔到資料，請重新整理'})}
+return {cur:cur,img:img,esc:esc,md:md,pct:pct,money:money,rest:rest,load:load};
 })();

@@ -10,7 +10,7 @@ Run from the repo root after any change:  python3 tools/shell.py
 import datetime, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PAGES = ['index.html', 'food/index.html', 'property/index.html', 'property/2026-12-12.html', 'prices/index.html', 'prices/a/index.html', 'prices/b/index.html', 'prices/c/index.html']
+PAGES = ['index.html', 'food/index.html', 'property/index.html', 'property/2026-12-12.html', 'prices/index.html']
 PAGES += [str(p.relative_to(ROOT)) for p in (ROOT / 'property').glob('20*.html') if str(p.relative_to(ROOT)) not in PAGES]
 
 now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).replace(microsecond=0)

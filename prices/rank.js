@@ -24,7 +24,7 @@ function build(db){
   return {list:out,last:last,fx:fx,rounds:rounds.length};
 }
 function img(it,cls){return it.p.img?'<img class="'+(cls||'pic')+'" src="../img/'+esc(it.p.img)+'" alt="'+esc(it.n.short)+'" loading="lazy">':''}
-function pct(a,b){return Math.round((b.norm-a.norm)/a.norm*100)}
+function pct(a,b){var p=(b.norm-a.norm)/a.norm*100;if(Math.abs(b.norm-a.norm)<0.005)return 0;return p<1?p.toFixed(1):Math.round(p)}
 function money(x){return 'MOP$'+x.toFixed(x<100?1:0)}
 function rest(item,from){var s='';item.rank.slice(from).forEach(function(x,i){s+='<div class="r"><b>'+(from+i+1)+'. '+esc(x.shop)+'</b> '+money(x.norm)+'/'+item.n.unit+' <span class="k">'+x.kind+'</span><br><span class="m">'+esc(x.buy)+' · '+x.pack+'</span></div>'});
   if(item.hk.length){s+='<div class="h">香港參考（唔送澳門或者唔同版本）</div>';item.hk.forEach(function(x){s+='<div class="r"><b>'+esc(x.full)+'</b> '+money(x.norm)+'/'+item.n.unit+'<br><span class="m">'+esc(x.buy)+' · '+x.pack+'</span></div>'})}

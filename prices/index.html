@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- lr:head -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="lr-version" content="2026-12-13T08:09:03+08:00">
+<meta name="lr-version" content="2026-12-13T08:16:07+08:00">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icons/icon-180.png">
 <link rel="icon" type="image/png" href="../icons/icon-192.png">
@@ -12,6 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="生活雷達">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <!-- /lr:head -->
+
 
 
 
@@ -44,6 +45,16 @@ details.card>summary::-webkit-details-marker{display:none}
 .big .shop{display:block;font-size:22px;font-weight:800;margin-bottom:2px}
 .how{font-size:14px;font-weight:700}
 .hint{font-size:12px;opacity:.75}
+.alt{font-size:13px;font-weight:700;opacity:.85;margin-top:4px}
+.cmpbox{background:#1c2430;border-radius:22px;padding:14px 16px;margin-bottom:14px}
+.cmpt{font-size:15px;font-weight:800;margin-bottom:8px}
+.cmprow{display:flex;gap:10px}
+.cmpc{flex:1;border-radius:16px;padding:10px 12px;background:#2a3442}
+.cmpc.win{background:#3F7E6A}
+.cmpn{font-size:13px;font-weight:700;opacity:.9}
+.cmpp{font-size:26px;font-weight:900}
+.cmps{font-size:12px;opacity:.85}
+.cmpf{font-size:11px;opacity:.6;margin-top:8px}
 .pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:rgba(0,0,0,.28)}
 .recs{background:#F6F3EE;color:#1F1D1A;padding:6px 14px 12px}
 .rec{padding:10px 0;border-bottom:1px solid #E3DCD1;font-size:13px;line-height:1.55}
@@ -65,12 +76,14 @@ details.card>summary::-webkit-details-marker{display:none}
 </main>
 <script>
 (function(){
+var FX=1.03,BEST={};
 var COLORS={'ariel-stain':'#2E6B8C','ariel-indoor':'#3F7E6A','virjoy-80x3':'#9C5A7A','hipp-1':'#6A5A9C','hipp-3':'#8A6A3A'};
 var STL={verified:'已核實',reference:'參考標價',hk_ref:'香港參考',excluded:'排除'};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function cur(c){return c==='MOP'?'MOP$':c==='HKD'?'HK$':c+' '}
 function md(d){var p=d.split('-');return (+p[1])+'月'+(+p[2])+'日'}
 fetch('db.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(db){
+  if(db.fx&&db.fx.HKD)FX=db.fx.HKD;
   var rounds=db.rounds.map(function(r){return r.date}).sort();
   var last=rounds[rounds.length-1], prev=rounds[rounds.length-2];
   document.getElementById('meta').textContent='第'+rounds.length+'輪 · '+md(last)+'查閱 · 撳卡睇全部記錄';
@@ -78,27 +91,32 @@ fetch('db.json',{cache:'no-store'}).then(function(r){return r.json()}).then(func
   db.products.forEach(function(p){
     var all=db.records.filter(function(r){return r.product===p.id}).sort(function(a,b){return a.round<b.round?1:-1});
     var now=all.filter(function(r){return r.round===last});
-    var best=function(st){var c=now.filter(function(r){return r.status===st&&r.per_unit!=null});c.sort(function(a,b){return a.per_unit-b.per_unit});return c[0]};
-    var v=best('verified'), ref=best('reference'), hk=best('hk_ref');
-    var head, how, note='';
-    if(v){head='<span class="shop">最平 · '+esc(v.merchant.split('（')[0])+'</span>'+cur(v.currency)+v.per_unit.toFixed(1)+'<small> /'+v.per+'</small>';how=esc(v.buy||'到手價');}
-    else if(ref){head='<span class="shop">最平 · '+esc(ref.merchant.split('（')[0])+'</span>'+cur(ref.currency)+ref.per_unit.toFixed(1)+'<small> /'+ref.per+' 參考</small>';how=esc(ref.buy||ref.shipping);note='未有核實到手價';}
-    else {head='未有報價';how='澳門未搵到可靠報價';}
+    var mop=function(r){return r.per_unit*(r.currency==='HKD'?FX:1)};
+    var pick=function(f){var c=now.filter(function(r){return f(r)&&r.per_unit!=null});c.sort(function(a,b){return mop(a)-mop(b)});return c[0]};
+    var top=pick(function(r){return r.status==='verified'||r.status==='reference'});
+    var v=pick(function(r){return r.status==='verified'}), ref=pick(function(r){return r.status==='reference'}), hk=pick(function(r){return r.status==='hk_ref'});
+    BEST[p.id]=top;
+    var head, how, alt='', note='';
+    if(top){var isRef=top.status==='reference';
+      head='<span class="shop">最平 · '+esc(top.merchant.split('（')[0])+'</span>MOP$'+mop(top).toFixed(1)+'<small> /'+top.per+(isRef?' 參考':'')+(top.currency!=='MOP'?' （'+cur(top.currency)+top.per_unit.toFixed(1)+'）':'')+'</small>';
+      how=esc(top.buy||'到手價');
+      if(isRef){note='門市標價，未確認有貨';if(v)alt='送貨上門：'+esc(v.merchant.split('（')[0])+' 約MOP$'+mop(v).toFixed(1)+'/'+v.per+'（'+esc(v.buy||'')+'）';}
+    } else {head='未有報價';how='澳門未搵到可靠報價';}
     var cmp='上次：首輪，冇比較';
     if(prev){var pv=all.filter(function(r){return r.round===prev&&r.status===(v?'verified':'reference')});pv.sort(function(a,b){return a.per_unit-b.per_unit});
-      var cu=v||ref; if(pv[0]&&cu){var d=cu.per_unit-pv[0].per_unit;cmp='上次 '+cur(pv[0].currency)+pv[0].per_unit.toFixed(1)+(d===0?' · 冇變':d<0?' · 平咗 '+(-d).toFixed(1):' · 貴咗 '+d.toFixed(1));} else cmp='上次冇同條件記錄';}
+      var cu=top; if(pv[0]&&cu){var d=cu.per_unit-pv[0].per_unit;cmp='上次 '+cur(pv[0].currency)+pv[0].per_unit.toFixed(1)+(d===0?' · 冇變':d<0?' · 平咗 '+(-d).toFixed(1):' · 貴咗 '+d.toFixed(1));} else cmp='上次冇同條件記錄';}
     var multi=now.some(function(r){return r.qty>1&&r.status!=='hk_ref'&&r.status!=='excluded'})?'':'多件裝：澳門未見';
     html+='<details class="card" style="background:'+COLORS[p.id]+'"><summary>'
       +'<div class="tag">'+esc(p.spec.indexOf(p.variant)===0?p.spec:p.variant+' · '+p.spec)+'</div>'
       +'<div class="pname">'+esc(p.name)+'</div>'
       +'<div class="big">'+head+'</div>'
-      +'<div class="how">'+how+'</div>'
+      +'<div class="how">'+how+'</div>'+(alt?'<div class="alt">'+alt+'</div>':'')
       +'</summary><div class="recs">'
       +'<div class="hint">'+[note,multi,cmp].filter(Boolean).map(esc).join(' · ')+'</div>'
       +(hk?'<div><span class="pill">香港參考 HK$'+hk.per_unit.toFixed(0)+'/'+hk.per+(hk.qty>1?' · 要買'+hk.qty+hk.per:'')+'</span></div>':'');
     all.forEach(function(r){
       html+='<div class="rec"><b>'+esc(r.merchant)+'</b><span class="st '+r.status+'">'+STL[r.status]+'</span><br>'
-        +esc(r.buy||('買'+r.qty+r.per))+' '+cur(r.currency)+(r.landed_total!=null?r.landed_total+'（連運費）':r.price)+(r.per_unit!=null&&r.qty>1?' → 每'+r.per+' '+cur(r.currency)+r.per_unit:'')
+        +esc(r.buy||('買'+r.qty+r.per))+' '+cur(r.currency)+(r.landed_total!=null?r.landed_total+'（連運費）':r.price)+(r.per_unit!=null&&r.qty>1?' → 每'+r.per+' '+cur(r.currency)+r.per_unit:'')+(r.currency==='HKD'&&r.per_unit!=null?'（約MOP$'+(r.per_unit*FX).toFixed(1)+'/'+r.per+'）':'')
         +'<br>庫存：'+esc(r.stock)+' · 運費：'+esc(r.shipping)+' · 優惠：'+esc(r.promo)+(r.promo_until?'（至 '+esc(r.promo_until)+'）':'')
         +(r.note?'<br>'+esc(r.note):'')
         +'<br>查閱 '+esc(r.checked)+(r.source_updated?' · 來源更新 '+esc(r.source_updated):'')
@@ -107,6 +125,10 @@ fetch('db.json',{cache:'no-store'}).then(function(r){return r.json()}).then(func
     if(!all.length) html+='<div class="rec">今輪冇記錄</div>';
     html+='</div></details>';
   });
+  var a=BEST['ariel-indoor'],b=BEST['ariel-stain'];
+  if(a&&b){var ma=a.per_unit*(a.currency==='HKD'?FX:1),mb=b.per_unit*(b.currency==='HKD'?FX:1);
+    var cell=function(n,r,m,win){return '<div class="cmpc'+(win?' win':'')+'"><div class="cmpn">'+n+'</div><div class="cmpp">MOP$'+m.toFixed(1)+'</div><div class="cmps">'+esc(r.merchant.split('（')[0])+(r.status==='reference'?' · 參考':'')+'</div></div>'};
+    html='<div class="cmpbox"><div class="cmpt">Ariel 兩款邊款平？每支1690g</div><div class="cmprow">'+cell('室內晾衣',a,ma,ma<=mb)+cell('頑固污漬',b,mb,mb<ma)+'</div><div class="cmpf">價錢都換成澳門元（1港元≈'+FX+'澳門元）</div></div>'+html;}
   document.getElementById('cards').innerHTML=html;
   var rd=db.rounds.filter(function(r){return r.date===last})[0];
   var s='<h2>今輪查過</h2>';

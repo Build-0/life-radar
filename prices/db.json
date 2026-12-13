@@ -523,15 +523,15 @@
    "shipping": "門市購買",
    "promo": "增量裝 800g+1690g×2",
    "landed_total": null,
-   "per_unit": 58.5,
+   "per_unit": 47.3,
    "per": "支",
    "status": "reference",
-   "note": "兩支1690g再加一支800g（條碼4987176385925）；每支價冇計800g。網頁寫明價格僅供參考，以門店為準。mbuybuy 線索帶到呢頁",
+   "note": "一套共4180g。按重量折合每支1690g 約 MOP47.3（如果唔計送嗰支800g，每支係 MOP58.5）。條碼4987176385925。網頁寫明價格僅供參考，以門店為準。mbuybuy 線索帶到呢頁",
    "url": "https://cathaypharmacy.com/product/22253-ARIEL-%E8%B6%85%E6%BF%83%E7%B8%AE%E6%8A%97%E8%8F%8C%E6%B4%97%E8%A1%A3%E6%B6%B2800G-1690G-2-%E5%AE%A4%E5%85%A7%E6%99%BE%E8%A1%A3%E6%8A%97%E8%87%AD-PG",
    "checked": "2026-12-13",
    "source_updated": null,
    "promo_until": null,
-   "buy": "買1套（2支1690g + 1支800g）",
+   "buy": "買1套 MOP117：2支1690g＋送1支800g",
    "product": "ariel-indoor",
    "merchant": "國泰藥房",
    "currency": "MOP",
@@ -783,5 +783,9 @@
    "reason": "港版有價，原箱免運送澳門",
    "since": "2026-12-13"
   }
- ]
+ ],
+ "fx": {
+  "HKD": 1.03,
+  "note": "港元按官方掛鈎 1港元 ≈ 1.03澳門元換算，只作比較"
+ }
 }

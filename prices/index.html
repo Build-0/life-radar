@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- lr:head -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="lr-version" content="2026-12-13T07:55:47+08:00">
+<meta name="lr-version" content="2026-12-13T08:00:48+08:00">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icons/icon-180.png">
 <link rel="icon" type="image/png" href="../icons/icon-192.png">
@@ -12,6 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="生活雷達">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <!-- /lr:head -->
+
 
 
 
@@ -60,7 +61,7 @@ details.card>summary::-webkit-details-marker{display:none}
 </main>
 <script>
 (function(){
-var COLORS={'ariel-stain':'#2E6B8C','ariel-indoor':'#3F7E6A','virjoy-80x3':'#9C5A7A'};
+var COLORS={'ariel-stain':'#2E6B8C','ariel-indoor':'#3F7E6A','virjoy-80x3':'#9C5A7A','hipp-1':'#6A5A9C','hipp-3':'#8A6A3A'};
 var STL={verified:'已核實',reference:'參考標價',hk_ref:'香港參考',excluded:'排除'};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function cur(c){return c==='MOP'?'MOP$':c==='HKD'?'HK$':c+' '}
@@ -106,6 +107,8 @@ fetch('db.json',{cache:'no-store'}).then(function(r){return r.json()}).then(func
   var rd=db.rounds.filter(function(r){return r.date===last})[0];
   var s='<h2>今輪查過</h2>';
   rd.sources.forEach(function(x){s+='<div class="src"><span class="'+(x.failed?'no':'ok')+'">'+(x.failed?'✗':'✓')+'</span><span>'+(x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.name)+'</a>':esc(x.name))+'：'+esc(x.result)+'</span></div>'});
+  var ex=(db.channels||[]).filter(function(c){return c.status==='excluded'});
+  if(ex.length){s+='<h2 style="margin-top:14px">唔再查</h2>';ex.forEach(function(c){s+='<div class="src"><span class="no">–</span><span>'+esc(c.name)+'：'+esc(c.reason)+'</span></div>'})}
   document.getElementById('srcbox').innerHTML=s;
 }).catch(function(){document.getElementById('meta').textContent='載入唔到資料，請重新整理'});
 })();

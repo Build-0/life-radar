@@ -17,9 +17,19 @@
    "url": "https://www.hktvmall.com/hktv/zh/p/H0888001_S_10161716A"
   },
   {
+   "name": "HKTVmall（喜寶）",
+   "result": "只見英國版平行進口：1號 HK$215、3號 HK$235；冇寫直送澳門，列香港參考",
+   "url": "https://www.hktvmall.com/hktv/zh/p/H6414001_S_hipp1_1pc"
+  },
+  {
    "name": "mbuybuy",
    "result": "條碼搵唔到；帶到國泰 Ariel 室內增量裝 MOP117，已返原頁核對",
    "url": "https://cathaypharmacy.com/product/22253-ARIEL-%E8%B6%85%E6%BF%83%E7%B8%AE%E6%8A%97%E8%8F%8C%E6%B4%97%E8%A1%A3%E6%B6%B2800G-1690G-2-%E5%AE%A4%E5%85%A7%E6%99%BE%E8%A1%A3%E6%8A%97%E8%87%AD-PG"
+  },
+  {
+   "name": "國泰藥房（喜寶）",
+   "result": "喜寶 1號 MOP365、3號 MOP343（德國版 800g），參考價",
+   "url": "https://cathaypharmacy.com/zh-hans/products.php?brand=HiPP+%E5%96%9C%E5%AF%B6"
   },
   {
    "name": "國泰藥房",
@@ -404,6 +414,156 @@
    "merchant": "香港百佳",
    "currency": "HKD",
    "price": 89.9
+  },
+  {
+   "round": "2026-12-13",
+   "branch": "全澳門市（價格以門店為準）",
+   "qty": 1,
+   "stock": "未確認",
+   "shipping": "門市購買",
+   "promo": "冇",
+   "landed_total": null,
+   "per_unit": 365.0,
+   "per": "罐",
+   "status": "reference",
+   "note": "貨號002608，德國產。網頁寫明價格僅供參考，以門店為準；冇網購，庫存要問分店",
+   "url": "https://cathaypharmacy.com/zh-hans/product/15905-%E5%96%9C%E5%AF%B61%E6%AE%B5-HIPP-1-Organic-Combiotic-800g-%E6%96%B0",
+   "checked": "2026-12-13",
+   "source_updated": null,
+   "promo_until": null,
+   "buy": "買1罐",
+   "currency": "MOP",
+   "merchant": "國泰藥房",
+   "product": "hipp-1",
+   "price": 365.0
+  },
+  {
+   "round": "2026-12-13",
+   "branch": "全澳門市（價格以門店為準）",
+   "qty": 1,
+   "stock": "未確認",
+   "shipping": "門市購買",
+   "promo": "冇",
+   "landed_total": null,
+   "per_unit": 343.0,
+   "per": "罐",
+   "status": "reference",
+   "note": "貨號002610，德國產。網頁寫明價格僅供參考，以門店為準；冇網購，庫存要問分店",
+   "url": "https://cathaypharmacy.com/zh-hans/product/15907-%E5%96%9C%E5%AF%B63%E6%AE%B5-HIPP-3-Organic-Combiotic-800g-%E6%96%B0",
+   "checked": "2026-12-13",
+   "source_updated": null,
+   "promo_until": null,
+   "buy": "買1罐",
+   "currency": "MOP",
+   "merchant": "國泰藥房",
+   "product": "hipp-3",
+   "price": 343.0
+  },
+  {
+   "round": "2026-12-13",
+   "branch": "香港網店",
+   "qty": 1,
+   "stock": "頁面可加入購物車",
+   "shipping": "商品頁冇寫可直送澳門",
+   "promo": "冇",
+   "landed_total": null,
+   "per_unit": 215.0,
+   "per": "罐",
+   "status": "hk_ref",
+   "note": "英國版，唔係國泰嗰款德國版；此日期前食用 2028-03-01。頁面冇寫直送澳門，只作香港參考",
+   "url": "https://www.hktvmall.com/hktv/zh/p/H6414001_S_hipp1_1pc",
+   "checked": "2026-12-13",
+   "source_updated": null,
+   "promo_until": null,
+   "buy": "買1罐",
+   "currency": "HKD",
+   "merchant": "HKTVmall（全昇生活百貨，英國版平行進口）",
+   "product": "hipp-1",
+   "price": 215.0
+  },
+  {
+   "round": "2026-12-13",
+   "branch": "香港網店",
+   "qty": 1,
+   "stock": "頁面可加入購物車",
+   "shipping": "商品頁冇寫可直送澳門",
+   "promo": "冇",
+   "landed_total": null,
+   "per_unit": 235.0,
+   "per": "罐",
+   "status": "hk_ref",
+   "note": "英國版平行進口；頁面寫800g但規格欄寫600g，未確認；此日期前食用 2027-09-02。頁面冇寫直送澳門，只作香港參考",
+   "url": "https://www.hktvmall.com/hktv/zh/p/H6414001_S_hipp3_1pc",
+   "checked": "2026-12-13",
+   "source_updated": null,
+   "promo_until": null,
+   "buy": "買1罐",
+   "currency": "HKD",
+   "merchant": "HKTVmall（全昇生活百貨，英國版平行進口）",
+   "product": "hipp-3",
+   "price": 235.0
+  }
+ ],
+ "channels": [
+  {
+   "name": "澳淘",
+   "status": "excluded",
+   "reason": "搵唔到公開商品網頁",
+   "since": "2026-12-13"
+  },
+  {
+   "name": "mFood",
+   "status": "excluded",
+   "reason": "只有手機 App，網頁睇唔到價",
+   "since": "2026-12-13"
+  },
+  {
+   "name": "澳覓 Aomi",
+   "status": "excluded",
+   "reason": "只有手機 App，網頁睇唔到價",
+   "since": "2026-12-13"
+  },
+  {
+   "name": "Newland Go 新大陸購",
+   "status": "excluded",
+   "reason": "只有手機 App，網頁睇唔到價",
+   "since": "2026-12-13"
+  },
+  {
+   "name": "Goodees.Market",
+   "status": "excluded",
+   "reason": "只有手機 App，網頁睇唔到價",
+   "since": "2026-12-13"
+  },
+  {
+   "name": "淘寶 / 京東（寄澳門）",
+   "status": "excluded",
+   "reason": "要登入先睇到價同運費",
+   "since": "2026-12-13"
+  },
+  {
+   "name": "HKTVmall 結帳",
+   "status": "note",
+   "reason": "商品頁睇到價；落單要登入，運費按官方運費表計",
+   "since": "2026-12-13"
+  },
+  {
+   "name": "BB屋",
+   "status": "not_stocked",
+   "reason": "網店有，但冇呢幾件貨",
+   "since": "2026-12-13"
+  },
+  {
+   "name": "橙式生活",
+   "status": "not_stocked",
+   "reason": "網店有，但冇呢幾件貨",
+   "since": "2026-12-13"
+  },
+  {
+   "name": "Bmart 親子坊",
+   "status": "not_stocked",
+   "reason": "網店有，但冇呢幾件貨",
+   "since": "2026-12-13"
   }
  ]
 }

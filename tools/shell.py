@@ -66,7 +66,7 @@ for rel in PAGES:
     s = f.read_text(encoding='utf-8')
     p = '../' * rel.count('/')
     # drop earlier versions
-    s = re.sub(r'<!-- lr:head -->.*?<!-- /lr:head -->\n?', '', s, flags=re.S)
+    s = re.sub(r'\n?<!-- lr:head -->.*?<!-- /lr:head -->\n?', '', s, flags=re.S)
     s = re.sub(r'<!-- lr:shell -->.*?<!-- /lr:shell -->\n?', '', s, flags=re.S)
     s = re.sub(r'<!-- pull-to-refresh -->.*?\}\)\(\);</script>\n?', '', s, flags=re.S)
     s = s.replace(OLD_META, '')

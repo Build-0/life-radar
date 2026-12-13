@@ -31,9 +31,9 @@ SHELL = '''<!-- lr:shell -->
 <style>
 #ptr{position:fixed;left:50%;top:0;z-index:9999;transform:translate(-50%,-60px);width:40px;height:40px;border-radius:50%;background:#fff;color:#3D5A8C;box-shadow:0 2px 10px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;font:700 20px/1 sans-serif;transition:transform .2s;pointer-events:none}
 #ptr.go{animation:ptrspin .7s linear infinite}@keyframes ptrspin{to{rotate:360deg}}
-#lrstamp{text-align:center;font:400 11px/1.4 system-ui,sans-serif;color:#8C877F;padding:10px 0 calc(18px + env(safe-area-inset-bottom))}
-#lrnew{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:9998;max-width:92vw;white-space:nowrap;border:0;border-radius:999px;padding:12px 18px;background:#1F1D1A;color:#fff;font:700 14px/1 system-ui,"PingFang TC",sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.3);transition:transform .3s;cursor:pointer}
-#lrnew.on{transform:translate(-50%,0)}
+#lrstamp{text-align:center;font:400 11px/1.4 system-ui,sans-serif;color:#8C877F;padding:10px 0 calc(80px + env(safe-area-inset-bottom))}
+#lrnew{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,calc(100% + 40px + env(safe-area-inset-bottom)));visibility:hidden;z-index:9998;max-width:92vw;white-space:nowrap;border:0;border-radius:999px;padding:12px 18px;background:#1F1D1A;color:#fff;font:700 14px/1 system-ui,"PingFang TC",sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.3);transition:transform .3s,visibility .3s;cursor:pointer}
+#lrnew.on{transform:translate(-50%,0);visibility:visible}
 </style>
 <div id="ptr" aria-hidden="true">↻</div>
 <div id="lrstamp"></div>

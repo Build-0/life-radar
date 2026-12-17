@@ -8,7 +8,9 @@ function build(db){
   var rounds=db.rounds.map(function(r){return r.date}).sort(),last=rounds[rounds.length-1];
   var out=db.products.map(function(p){
     var n=p.norm||{unit:p.id,factor:1,short:p.name,size:''};
-    var now=db.records.filter(function(r){return r.product===p.id&&r.round===last&&r.per_unit!=null});
+    var mine=rounds.filter(function(d){return db.records.some(function(r){return r.product===p.id&&r.round===d})});
+    var pl=mine[mine.length-1]||last,pv=mine.length>1?mine[mine.length-2]:null;
+    var now=db.records.filter(function(r){return r.product===p.id&&r.round===pl&&r.per_unit!=null});
     function row(r){var m=r.per_unit*(r.currency==='HKD'?fx:1);
       var tot=r.landed_total!=null?r.landed_total:r.price;
       return {shop:r.merchant.split('（')[0],full:r.merchant,norm:m*n.factor,unit:m,per:r.per,
@@ -19,7 +21,7 @@ function build(db){
       return Object.keys(m).map(function(k){return m[k]}).sort(function(a,b){return a.norm-b.norm})}
     var rank=best(now.filter(function(r){return r.status==='verified'||r.status==='reference'}).map(row));
     var hk=best(now.filter(function(r){return r.status==='hk_ref'}).map(row));
-    return {p:p,n:n,rank:rank,hk:hk};
+    return {p:p,n:n,rank:rank,hk:hk,last:pl,prev:pv};
   });
   return {list:out,last:last,fx:fx,rounds:rounds.length};
 }

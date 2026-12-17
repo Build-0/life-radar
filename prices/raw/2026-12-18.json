@@ -1,0 +1,108 @@
+{
+ "date": "2026-12-18",
+ "sources": [
+  {
+   "name": "澳門物價情報站・嬰兒尿片專項（11月20日調查）",
+   "result": "Moony S碼 70片：康健藥房（筷子基）MOP75.9",
+   "url": "https://consumer.dsedt.gov.mo/commodity/price_station_type.aspx?lang=zh&type=t2"
+  },
+  {
+   "name": "國泰藥房",
+   "result": "Moony S 70片 MOP71（門市價，參考）；有機款 S54 另一系列，唔計",
+   "url": "https://cathaypharmacy.com/zh-hans/product/17869-MOONY-S-70%E7%89%87"
+  },
+  {
+   "name": "香港屈臣氏",
+   "result": "HK$123 一包，香港參考",
+   "url": "https://www.watsons.com.hk/en/moony-moony-air-fit-tape-type-s-70-s/p/BP_804447"
+  },
+  {
+   "name": "HKTVmall",
+   "result": "搜尋要登入，冇入到",
+   "failed": true,
+   "url": "https://www.hktvmall.com/"
+  },
+  {
+   "name": "香港萬寧",
+   "result": "搵唔到呢款（已落架）",
+   "failed": true,
+   "url": "https://www.mannings.com.hk/"
+  },
+  {
+   "name": "BB屋",
+   "result": "搜尋頁開唔到",
+   "failed": true,
+   "url": ""
+  }
+ ],
+ "records": [
+  {
+   "round": "2026-12-18",
+   "product": "moony-s",
+   "qty": 1,
+   "per": "包",
+   "checked": "2026-12-18",
+   "promo_until": null,
+   "source_updated": null,
+   "landed_total": null,
+   "buy": "買1包",
+   "merchant": "國泰藥房",
+   "branch": "門市",
+   "currency": "MOP",
+   "price": 71.0,
+   "per_unit": 71.0,
+   "stock": "網頁冇寫庫存，冇網上銷售",
+   "shipping": "門市自取",
+   "promo": "冇",
+   "status": "reference",
+   "kind": "門市參考",
+   "note": "網頁寫「價格僅供參考，實際售價以門店為準」。條碼 4903111138302，日本產",
+   "url": "https://cathaypharmacy.com/zh-hans/product/17869-MOONY-S-70%E7%89%87"
+  },
+  {
+   "round": "2026-12-18",
+   "product": "moony-s",
+   "qty": 1,
+   "per": "包",
+   "checked": "2026-12-18",
+   "promo_until": null,
+   "source_updated": "2026-11-20",
+   "landed_total": null,
+   "buy": "買1包",
+   "merchant": "康健藥房",
+   "branch": "筷子基店",
+   "currency": "MOP",
+   "price": 75.9,
+   "per_unit": 75.9,
+   "stock": "未確認",
+   "shipping": "門市",
+   "promo": "冇",
+   "status": "reference",
+   "kind": "門市參考",
+   "note": "物價站尤妮佳 S碼 70片，只列呢一間",
+   "url": "https://consumer.dsedt.gov.mo/commodity/price_station_type.aspx?lang=zh&type=t2"
+  },
+  {
+   "round": "2026-12-18",
+   "product": "moony-s",
+   "qty": 1,
+   "per": "包",
+   "checked": "2026-12-18",
+   "promo_until": "2027-01-31",
+   "source_updated": null,
+   "landed_total": null,
+   "buy": "買1包",
+   "merchant": "香港屈臣氏（網店）",
+   "branch": "",
+   "currency": "HKD",
+   "price": 123.0,
+   "per_unit": 123.0,
+   "stock": "網店可加入購物袋",
+   "shipping": "香港：滿 HK$399 免運",
+   "promo": "原價 HK$149；多件裝95折；買指定 S/M 碼滿 $300 有贈品（至 2027-01-31）",
+   "status": "hk_ref",
+   "note": "香港參考。網頁標題寫70片，規格欄寫84片",
+   "url": "https://www.watsons.com.hk/en/moony-moony-air-fit-tape-type-s-70-s/p/BP_804447"
+  }
+ ]
+}
